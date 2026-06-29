@@ -1,0 +1,937 @@
+[
+  {
+    "code": "ab",
+    "name": "阿布哈兹语",
+    "english": "Abkhazian"
+  },
+  {
+    "code": "aa",
+    "name": "阿法尔语",
+    "english": "Afar"
+  },
+  {
+    "code": "af",
+    "name": "南非荷兰语",
+    "english": "Afrikaans"
+  },
+  {
+    "code": "ak",
+    "name": "阿坎语",
+    "english": "Akan"
+  },
+  {
+    "code": "sq",
+    "name": "阿尔巴尼亚语",
+    "english": "Albanian"
+  },
+  {
+    "code": "am",
+    "name": "阿姆哈拉语",
+    "english": "Amharic"
+  },
+  {
+    "code": "ar",
+    "name": "阿拉伯语",
+    "english": "Arabic"
+  },
+  {
+    "code": "an",
+    "name": "阿拉贡语",
+    "english": "Aragonese"
+  },
+  {
+    "code": "hy",
+    "name": "亚美尼亚语",
+    "english": "Armenian"
+  },
+  {
+    "code": "as",
+    "name": "阿萨姆语",
+    "english": "Assamese"
+  },
+  {
+    "code": "av",
+    "name": "阿瓦尔语",
+    "english": "Avaric"
+  },
+  {
+    "code": "ae",
+    "name": "阿维斯陀语",
+    "english": "Avestan"
+  },
+  {
+    "code": "ay",
+    "name": "艾马拉语",
+    "english": "Aymara"
+  },
+  {
+    "code": "az",
+    "name": "阿塞拜疆语",
+    "english": "Azerbaijani"
+  },
+  {
+    "code": "bm",
+    "name": "班巴拉语",
+    "english": "Bambara"
+  },
+  {
+    "code": "ba",
+    "name": "巴什基尔语",
+    "english": "Bashkir"
+  },
+  {
+    "code": "eu",
+    "name": "巴斯克语",
+    "english": "Basque"
+  },
+  {
+    "code": "be",
+    "name": "白俄罗斯语",
+    "english": "Belarusian"
+  },
+  {
+    "code": "bn",
+    "name": "孟加拉语",
+    "english": "Bengali"
+  },
+  {
+    "code": "bi",
+    "name": "比斯拉玛语",
+    "english": "Bislama"
+  },
+  {
+    "code": "bs",
+    "name": "波斯尼亚语",
+    "english": "Bosnian"
+  },
+  {
+    "code": "br",
+    "name": "布里多尼语",
+    "english": "Breton"
+  },
+  {
+    "code": "bg",
+    "name": "保加利亚语",
+    "english": "Bulgarian"
+  },
+  {
+    "code": "my",
+    "name": "缅甸语",
+    "english": "Burmese"
+  },
+  {
+    "code": "cn",
+    "name": "Cantonese",
+    "english": "Cantonese"
+  },
+  {
+    "code": "ca",
+    "name": "加泰罗尼亚语",
+    "english": "Catalan"
+  },
+  {
+    "code": "ch",
+    "name": "查莫罗语",
+    "english": "Chamorro"
+  },
+  {
+    "code": "ce",
+    "name": "车臣语",
+    "english": "Chechen"
+  },
+  {
+    "code": "ny",
+    "name": "尼扬贾语",
+    "english": "Chichewa; Nyanja"
+  },
+  {
+    "code": "cv",
+    "name": "楚瓦什语",
+    "english": "Chuvash"
+  },
+  {
+    "code": "kw",
+    "name": "康沃尔语",
+    "english": "Cornish"
+  },
+  {
+    "code": "co",
+    "name": "科西嘉语",
+    "english": "Corsican"
+  },
+  {
+    "code": "cr",
+    "name": "克里语",
+    "english": "Cree"
+  },
+  {
+    "code": "hr",
+    "name": "克罗地亚语",
+    "english": "Croatian"
+  },
+  {
+    "code": "cs",
+    "name": "捷克语",
+    "english": "Czech"
+  },
+  {
+    "code": "da",
+    "name": "丹麦语",
+    "english": "Danish"
+  },
+  {
+    "code": "dv",
+    "name": "迪维希语",
+    "english": "Divehi"
+  },
+  {
+    "code": "nl",
+    "name": "荷兰语",
+    "english": "Dutch"
+  },
+  {
+    "code": "dz",
+    "name": "不丹语",
+    "english": "Dzongkha"
+  },
+  {
+    "code": "en",
+    "name": "英语",
+    "english": "English"
+  },
+  {
+    "code": "eo",
+    "name": "世界语",
+    "english": "Esperanto"
+  },
+  {
+    "code": "et",
+    "name": "爱沙尼亚语",
+    "english": "Estonian"
+  },
+  {
+    "code": "ee",
+    "name": "埃维语",
+    "english": "Ewe"
+  },
+  {
+    "code": "fo",
+    "name": "法罗语",
+    "english": "Faroese"
+  },
+  {
+    "code": "fj",
+    "name": "斐济语",
+    "english": "Fijian"
+  },
+  {
+    "code": "fi",
+    "name": "芬兰语",
+    "english": "Finnish"
+  },
+  {
+    "code": "fr",
+    "name": "法语",
+    "english": "French"
+  },
+  {
+    "code": "fy",
+    "name": "弗里西亚语",
+    "english": "Frisian"
+  },
+  {
+    "code": "ff",
+    "name": "富拉语",
+    "english": "Fulah"
+  },
+  {
+    "code": "gd",
+    "name": "苏格兰盖尔语",
+    "english": "Gaelic"
+  },
+  {
+    "code": "gl",
+    "name": "加利西亚语",
+    "english": "Galician"
+  },
+  {
+    "code": "lg",
+    "name": "干达语",
+    "english": "Ganda"
+  },
+  {
+    "code": "ka",
+    "name": "格鲁吉亚语",
+    "english": "Georgian"
+  },
+  {
+    "code": "de",
+    "name": "德语",
+    "english": "German"
+  },
+  {
+    "code": "el",
+    "name": "现代希腊语",
+    "english": "Greek"
+  },
+  {
+    "code": "gn",
+    "name": "瓜拉尼语",
+    "english": "Guarani"
+  },
+  {
+    "code": "gu",
+    "name": "古吉拉特语",
+    "english": "Gujarati"
+  },
+  {
+    "code": "ht",
+    "name": "海地克里奥尔语",
+    "english": "Haitian; Haitian Creole"
+  },
+  {
+    "code": "ha",
+    "name": "豪萨语",
+    "english": "Hausa"
+  },
+  {
+    "code": "he",
+    "name": "希伯来语",
+    "english": "Hebrew"
+  },
+  {
+    "code": "hz",
+    "name": "赫雷罗语",
+    "english": "Herero"
+  },
+  {
+    "code": "hi",
+    "name": "印地语",
+    "english": "Hindi"
+  },
+  {
+    "code": "ho",
+    "name": "希里莫图语",
+    "english": "Hiri Motu"
+  },
+  {
+    "code": "hu",
+    "name": "匈牙利语",
+    "english": "Hungarian"
+  },
+  {
+    "code": "is",
+    "name": "冰岛语",
+    "english": "Icelandic"
+  },
+  {
+    "code": "io",
+    "name": "伊多语",
+    "english": "Ido"
+  },
+  {
+    "code": "ig",
+    "name": "伊博语",
+    "english": "Igbo"
+  },
+  {
+    "code": "id",
+    "name": "印尼语",
+    "english": "Indonesian"
+  },
+  {
+    "code": "ia",
+    "name": "拉丁国际语",
+    "english": "Interlingua"
+  },
+  {
+    "code": "ie",
+    "name": "国际语E",
+    "english": "Interlingue"
+  },
+  {
+    "code": "iu",
+    "name": "伊努伊特语",
+    "english": "Inuktitut"
+  },
+  {
+    "code": "ik",
+    "name": "依努庇克语",
+    "english": "Inupiaq"
+  },
+  {
+    "code": "ga",
+    "name": "爱尔兰语",
+    "english": "Irish"
+  },
+  {
+    "code": "it",
+    "name": "意大利语",
+    "english": "Italian"
+  },
+  {
+    "code": "ja",
+    "name": "日语",
+    "english": "Japanese"
+  },
+  {
+    "code": "jv",
+    "name": "爪哇语",
+    "english": "Javanese"
+  },
+  {
+    "code": "kl",
+    "name": "格陵兰语",
+    "english": "Kalaallisut"
+  },
+  {
+    "code": "kn",
+    "name": "卡纳达语",
+    "english": "Kannada"
+  },
+  {
+    "code": "kr",
+    "name": "卡努里语",
+    "english": "Kanuri"
+  },
+  {
+    "code": "ks",
+    "name": "克什米尔语",
+    "english": "Kashmiri"
+  },
+  {
+    "code": "kk",
+    "name": "哈萨克语",
+    "english": "Kazakh"
+  },
+  {
+    "code": "km",
+    "name": "高棉语",
+    "english": "Khmer"
+  },
+  {
+    "code": "ki",
+    "name": "基库尤语",
+    "english": "Kikuyu"
+  },
+  {
+    "code": "rw",
+    "name": "基尼阿万达语",
+    "english": "Kinyarwanda"
+  },
+  {
+    "code": "ky",
+    "name": "吉尔吉斯语",
+    "english": "Kirghiz"
+  },
+  {
+    "code": "kv",
+    "name": "科米语",
+    "english": "Komi"
+  },
+  {
+    "code": "kg",
+    "name": "刚果语",
+    "english": "Kongo"
+  },
+  {
+    "code": "ko",
+    "name": "朝鲜语",
+    "english": "Korean"
+  },
+  {
+    "code": "kj",
+    "name": "宽亚玛语",
+    "english": "Kuanyama"
+  },
+  {
+    "code": "ku",
+    "name": "库尔德语",
+    "english": "Kurdish"
+  },
+  {
+    "code": "lo",
+    "name": "老挝语",
+    "english": "Lao"
+  },
+  {
+    "code": "la",
+    "name": "拉丁语",
+    "english": "Latin"
+  },
+  {
+    "code": "lv",
+    "name": "拉脱维亚语",
+    "english": "Latvian"
+  },
+  {
+    "code": "lb",
+    "name": "卢森堡语",
+    "english": "Letzeburgesch"
+  },
+  {
+    "code": "li",
+    "name": "林堡语",
+    "english": "Limburgish"
+  },
+  {
+    "code": "ln",
+    "name": "林加拉语",
+    "english": "Lingala"
+  },
+  {
+    "code": "lt",
+    "name": "立陶宛语",
+    "english": "Lithuanian"
+  },
+  {
+    "code": "lu",
+    "name": "卢巴-加丹加语",
+    "english": "Luba-Katanga"
+  },
+  {
+    "code": "mk",
+    "name": "马其顿语",
+    "english": "Macedonian"
+  },
+  {
+    "code": "mg",
+    "name": "马达加斯加语",
+    "english": "Malagasy"
+  },
+  {
+    "code": "ms",
+    "name": "马来语",
+    "english": "Malay"
+  },
+  {
+    "code": "ml",
+    "name": "马拉雅拉姆语",
+    "english": "Malayalam"
+  },
+  {
+    "code": "mt",
+    "name": "马耳他语",
+    "english": "Maltese"
+  },
+  {
+    "code": "zh",
+    "name": "汉语",
+    "english": "Mandarin"
+  },
+  {
+    "code": "gv",
+    "name": "马恩岛语",
+    "english": "Manx"
+  },
+  {
+    "code": "mi",
+    "name": "毛利语",
+    "english": "Maori"
+  },
+  {
+    "code": "mr",
+    "name": "马拉提语",
+    "english": "Marathi"
+  },
+  {
+    "code": "mh",
+    "name": "马绍尔语",
+    "english": "Marshall"
+  },
+  {
+    "code": "mo",
+    "name": "摩尔达维亚语",
+    "english": "Moldavian"
+  },
+  {
+    "code": "mn",
+    "name": "蒙古语",
+    "english": "Mongolian"
+  },
+  {
+    "code": "na",
+    "name": "蒙古语",
+    "english": "Nauru"
+  },
+  {
+    "code": "nv",
+    "name": "纳瓦霍语",
+    "english": "Navajo"
+  },
+  {
+    "code": "nr",
+    "name": "南恩德贝勒语",
+    "english": "Ndebele"
+  },
+  {
+    "code": "nd",
+    "name": "北恩德贝勒语",
+    "english": "Ndebele"
+  },
+  {
+    "code": "ng",
+    "name": "恩敦加语",
+    "english": "Ndonga"
+  },
+  {
+    "code": "ne",
+    "name": "尼泊尔语",
+    "english": "Nepali"
+  },
+  {
+    "code": "xx",
+    "name": "No Language",
+    "english": "No Language"
+  },
+  {
+    "code": "se",
+    "name": "北萨莫斯语",
+    "english": "Northern Sami"
+  },
+  {
+    "code": "no",
+    "name": "书面挪威语",
+    "english": "Norwegian"
+  },
+  {
+    "code": "nb",
+    "name": "挪威布克莫尔语",
+    "english": "Norwegian Bokmål"
+  },
+  {
+    "code": "nn",
+    "name": "新挪威语",
+    "english": "Norwegian Nynorsk"
+  },
+  {
+    "code": "oc",
+    "name": "奥克语",
+    "english": "Occitan"
+  },
+  {
+    "code": "oj",
+    "name": "奥杰布瓦语",
+    "english": "Ojibwa"
+  },
+  {
+    "code": "or",
+    "name": "奥利亚语",
+    "english": "Oriya"
+  },
+  {
+    "code": "om",
+    "name": "奥洛莫语",
+    "english": "Oromo"
+  },
+  {
+    "code": "os",
+    "name": "奥塞梯语",
+    "english": "Ossetian; Ossetic"
+  },
+  {
+    "code": "pi",
+    "name": "巴利语",
+    "english": "Pali"
+  },
+  {
+    "code": "fa",
+    "name": "波斯语",
+    "english": "Persian"
+  },
+  {
+    "code": "pl",
+    "name": "波兰语",
+    "english": "Polish"
+  },
+  {
+    "code": "pt",
+    "name": "葡萄牙语",
+    "english": "Portuguese"
+  },
+  {
+    "code": "pa",
+    "name": "旁遮普语",
+    "english": "Punjabi"
+  },
+  {
+    "code": "ps",
+    "name": "普什图语",
+    "english": "Pushto"
+  },
+  {
+    "code": "qu",
+    "name": "凯楚亚语",
+    "english": "Quechua"
+  },
+  {
+    "code": "rm",
+    "name": "利托-罗曼语",
+    "english": "Raeto-Romance"
+  },
+  {
+    "code": "ro",
+    "name": "罗马尼亚语",
+    "english": "Romanian"
+  },
+  {
+    "code": "rn",
+    "name": "基隆迪语",
+    "english": "Rundi"
+  },
+  {
+    "code": "ru",
+    "name": "俄语",
+    "english": "Russian"
+  },
+  {
+    "code": "sm",
+    "name": "萨摩亚语",
+    "english": "Samoan"
+  },
+  {
+    "code": "sg",
+    "name": "桑戈语",
+    "english": "Sango"
+  },
+  {
+    "code": "sa",
+    "name": "梵语",
+    "english": "Sanskrit"
+  },
+  {
+    "code": "sc",
+    "name": "撒丁语",
+    "english": "Sardinian"
+  },
+  {
+    "code": "sr",
+    "name": "塞尔维亚语",
+    "english": "Serbian"
+  },
+  {
+    "code": "sh",
+    "name": "Serbo-Croatian",
+    "english": "Serbo-Croatian"
+  },
+  {
+    "code": "sn",
+    "name": "绍纳语",
+    "english": "Shona"
+  },
+  {
+    "code": "sd",
+    "name": "信德语",
+    "english": "Sindhi"
+  },
+  {
+    "code": "si",
+    "name": "僧加罗语",
+    "english": "Sinhalese"
+  },
+  {
+    "code": "cu",
+    "name": "Church Slavic; Old Slavonic; Church Slavonic; Old Bulgarian; Old Church Slavonic",
+    "english": "Slavic"
+  },
+  {
+    "code": "sk",
+    "name": "斯洛伐克语",
+    "english": "Slovak"
+  },
+  {
+    "code": "sl",
+    "name": "斯洛文尼亚语",
+    "english": "Slovenian"
+  },
+  {
+    "code": "so",
+    "name": "索马里语",
+    "english": "Somali"
+  },
+  {
+    "code": "st",
+    "name": "南索托语",
+    "english": "Sotho"
+  },
+  {
+    "code": "es",
+    "name": "西班牙语",
+    "english": "Spanish"
+  },
+  {
+    "code": "su",
+    "name": "巽他语",
+    "english": "Sundanese"
+  },
+  {
+    "code": "sw",
+    "name": "斯瓦希里语",
+    "english": "Swahili"
+  },
+  {
+    "code": "ss",
+    "name": "斯瓦特语",
+    "english": "Swati"
+  },
+  {
+    "code": "sv",
+    "name": "瑞典语",
+    "english": "Swedish"
+  },
+  {
+    "code": "tl",
+    "name": "塔加洛语",
+    "english": "Tagalog"
+  },
+  {
+    "code": "ty",
+    "name": "塔希提语",
+    "english": "Tahitian"
+  },
+  {
+    "code": "tg",
+    "name": "塔吉克语",
+    "english": "Tajik"
+  },
+  {
+    "code": "ta",
+    "name": "泰米尔语",
+    "english": "Tamil"
+  },
+  {
+    "code": "tt",
+    "name": "塔塔尔语",
+    "english": "Tatar"
+  },
+  {
+    "code": "te",
+    "name": "泰卢固语",
+    "english": "Telugu"
+  },
+  {
+    "code": "th",
+    "name": "泰语",
+    "english": "Thai"
+  },
+  {
+    "code": "bo",
+    "name": "藏语",
+    "english": "Tibetan"
+  },
+  {
+    "code": "ti",
+    "name": "提格里尼亚语",
+    "english": "Tigrinya"
+  },
+  {
+    "code": "to",
+    "name": "汤加语 (汤加岛)",
+    "english": "Tonga"
+  },
+  {
+    "code": "ts",
+    "name": "宗加语",
+    "english": "Tsonga"
+  },
+  {
+    "code": "tn",
+    "name": "塞茨瓦纳语",
+    "english": "Tswana"
+  },
+  {
+    "code": "tr",
+    "name": "土耳其语",
+    "english": "Turkish"
+  },
+  {
+    "code": "tk",
+    "name": "土库曼语",
+    "english": "Turkmen"
+  },
+  {
+    "code": "tw",
+    "name": "特威语",
+    "english": "Twi"
+  },
+  {
+    "code": "ug",
+    "name": "维吾尔语",
+    "english": "Uighur"
+  },
+  {
+    "code": "uk",
+    "name": "乌克兰语",
+    "english": "Ukrainian"
+  },
+  {
+    "code": "ur",
+    "name": "乌尔都语",
+    "english": "Urdu"
+  },
+  {
+    "code": "uz",
+    "name": "乌兹别克语",
+    "english": "Uzbek"
+  },
+  {
+    "code": "ve",
+    "name": "文达语",
+    "english": "Venda"
+  },
+  {
+    "code": "vi",
+    "name": "越南语",
+    "english": "Vietnamese"
+  },
+  {
+    "code": "vo",
+    "name": "沃拉普克语",
+    "english": "Volapük"
+  },
+  {
+    "code": "wa",
+    "name": "沃伦语",
+    "english": "Walloon"
+  },
+  {
+    "code": "cy",
+    "name": "威尔士语",
+    "english": "Welsh"
+  },
+  {
+    "code": "wo",
+    "name": "沃洛夫语",
+    "english": "Wolof"
+  },
+  {
+    "code": "xh",
+    "name": "科萨语",
+    "english": "Xhosa"
+  },
+  {
+    "code": "ii",
+    "name": "四川彝语",
+    "english": "Yi"
+  },
+  {
+    "code": "yi",
+    "name": "依地语",
+    "english": "Yiddish"
+  },
+  {
+    "code": "yo",
+    "name": "约鲁巴语",
+    "english": "Yoruba"
+  },
+  {
+    "code": "za",
+    "name": "壮语",
+    "english": "Zhuang"
+  },
+  {
+    "code": "zu",
+    "name": "祖鲁语",
+    "english": "Zulu"
+  }
+]

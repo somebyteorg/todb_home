@@ -1,0 +1,55 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "todb-home",
+  "compatibility_date": "2026-06-28",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "directory": "./dist"
+  },
+  "observability": {
+    "logs": {
+      "enabled": false
+    },
+    "traces": {
+      "enabled": false
+    }
+  },
+  "routes": [
+    {
+      "pattern": "theotherdb.org/",
+      "zone_name": "theotherdb.org"
+    },
+    {
+      "pattern": "theotherdb.org/in*",
+      "zone_name": "theotherdb.org"
+    },
+    {
+      "pattern": "theotherdb.org/music*",
+      "zone_name": "theotherdb.org"
+    },
+    {
+      "pattern": "theotherdb.org/video*",
+      "zone_name": "theotherdb.org"
+    },
+    {
+      "pattern": "theotherdb.org/person*",
+      "zone_name": "theotherdb.org"
+    },
+    {
+      "pattern": "theotherdb.org/favicon.*",
+      "zone_name": "theotherdb.org"
+    },
+    {
+      "pattern": "theotherdb.org/home_assets/*",
+      "zone_name": "theotherdb.org"
+    },
+    {
+      "pattern": "theotherdb.org/robots.txt",
+      "zone_name": "theotherdb.org"
+    }
+  ]
+}
