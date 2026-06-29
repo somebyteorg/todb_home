@@ -255,7 +255,12 @@
         </div>
       </header>
       <main class="mx-auto" :class="route.path === '/' ? 'max-w-none px-0 pt-16' : 'max-w-7xl px-4 pb-12 pt-24 sm:px-6 lg:px-8'">
-        <RouterView />
+        <RouterView v-slot="{ Component, route: viewRoute }">
+          <KeepAlive>
+            <component :is="Component" v-if="viewRoute.meta.keepAlive" :key="viewRoute.name || viewRoute.path" />
+          </KeepAlive>
+          <component :is="Component" v-if="!viewRoute.meta.keepAlive" :key="viewRoute.fullPath" />
+        </RouterView>
       </main>
       <AppModal :open="inviteModalOpen" title="欢迎一起共建 TODB" @close="inviteModalOpen = false">
         <div class="space-y-5">

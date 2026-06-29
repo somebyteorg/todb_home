@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, onMounted, ref, watch } from 'vue'
+  import { computed, onActivated, onMounted, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { Plus, Users, Waypoints } from '@lucide/vue'
   import { getExternalPeople, getPeople, setExternalPersonRelation } from '@/api'
@@ -14,6 +14,7 @@
   import SearchableSelect from '@/components/SearchableSelect.vue'
   import SearchToolbar from '@/components/SearchToolbar.vue'
   import { useConfirm } from '@/composables/confirm'
+  import { defaultPageSize, normalizePage, normalizePageSize, pageSizeOptions } from '@/composables/pagination'
   import { externalPersonTypes, externalRelationOptions, personKindOptions } from '@/dict/person'
   import { useSignStore } from '@/stores/sign'
   import PersonExternalCard from '@/views/person/components/PersonExternalCard.vue'
@@ -33,12 +34,13 @@
   const externalRelationId = ref('')
   const externalRelationState = ref('')
   const page = ref(1)
-  const pageSize = 10
+  const pageSize = ref(defaultPageSize)
   const total = ref(0)
   const internalItems = ref<PersonListItem[]>([])
   const externalItems = ref<ExternalPersonItem[]>([])
   const loading = ref(false)
   const error = ref('')
+  const lastLoadedFullPath = ref('')
   const relationExternal = ref<ExternalPersonItem | null>(null)
   const relationExternalType = ref(externalType.value)
   const canManageExternal = computed(() => sign.isSignedIn)
@@ -46,7 +48,8 @@
   function syncFromRoute() {
     mode.value = route.query.source === 'external' ? 'external' : 'internal'
     keyword.value = typeof route.query.q === 'string' ? route.query.q : ''
-    page.value = Number(route.query.page || 1) || 1
+    page.value = normalizePage(route.query.page)
+    pageSize.value = normalizePageSize(route.query.page_size)
 
     if (mode.value === 'external') {
       externalType.value = typeof route.query.platform === 'string' ? route.query.platform : externalPersonTypes[0]?.value || 'tmdb'
@@ -61,6 +64,20 @@
     externalRelationState.value = ''
   }
 
+  function isCurrentListRoute() {
+    return route.path === '/person'
+  }
+
+  async function loadCurrentRoute() {
+    if (!isCurrentListRoute() || route.fullPath === lastLoadedFullPath.value) {
+      return
+    }
+
+    lastLoadedFullPath.value = route.fullPath
+    syncFromRoute()
+    await load()
+  }
+
   async function load() {
     loading.value = true
     error.value = ''
@@ -73,14 +90,14 @@
           relation_id: externalRelationId.value,
           is_relation: externalRelationState.value,
           page: page.value,
-          page_size: pageSize,
+          page_size: pageSize.value,
         })
         externalItems.value = result.items
         total.value = result.total
         return
       }
 
-      const result = await getPeople({ name: keyword.value, is_virtual: isVirtual.value, page: page.value, page_size: pageSize })
+      const result = await getPeople({ name: keyword.value, is_virtual: isVirtual.value, page: page.value, page_size: pageSize.value })
       internalItems.value = result.items
       total.value = result.total
     } catch (err) {
@@ -102,11 +119,13 @@
               id: externalRelationId.value || undefined,
               relation: externalRelationState.value || undefined,
               page: page.value > 1 ? String(page.value) : undefined,
+              page_size: pageSize.value !== defaultPageSize ? String(pageSize.value) : undefined,
             }
           : {
               q: keyword.value || undefined,
               virtual: isVirtual.value || undefined,
               page: page.value > 1 ? String(page.value) : undefined,
+              page_size: pageSize.value !== defaultPageSize ? String(pageSize.value) : undefined,
             },
     })
   }
@@ -122,6 +141,7 @@
     externalRelationId.value = ''
     externalRelationState.value = ''
     page.value = 1
+    pageSize.value = defaultPageSize
     await pushQuery()
   }
 
@@ -136,11 +156,18 @@
     externalRelationId.value = ''
     externalRelationState.value = ''
     page.value = 1
+    pageSize.value = defaultPageSize
     await pushQuery()
   }
 
   async function changePage(nextPage: number) {
     page.value = nextPage
+    await pushQuery()
+  }
+
+  async function changePageSize(nextPageSize: number) {
+    pageSize.value = nextPageSize
+    page.value = 1
     await pushQuery()
   }
 
@@ -206,8 +233,7 @@
   watch(
     () => route.fullPath,
     () => {
-      syncFromRoute()
-      void load()
+      void loadCurrentRoute()
     },
   )
 
@@ -219,8 +245,11 @@
   })
 
   onMounted(() => {
-    syncFromRoute()
-    void load()
+    void loadCurrentRoute()
+  })
+
+  onActivated(() => {
+    void loadCurrentRoute()
   })
 </script>
 
@@ -294,7 +323,17 @@
       </div>
     </template>
 
-    <PaginationBar v-if="!loading && total > pageSize" :page="page" :page-size="pageSize" :total="total" @change="changePage" />
+    <PaginationBar
+      v-if="!loading && total > 0"
+      :page="page"
+      :page-size="pageSize"
+      :total="total"
+      :page-size-options="pageSizeOptions"
+      show-page-size
+      show-quick-jump
+      @change="changePage"
+      @page-size-change="changePageSize"
+    />
 
     <PersonExternalRelationModal :open="Boolean(relationExternal)" :item="relationExternal" :source-type="relationExternalType" @close="relationExternal = null" @saved="relationSaved" />
   </div>

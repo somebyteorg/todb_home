@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, onMounted, ref, watch } from 'vue'
+  import { computed, onActivated, onMounted, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { Disc3, ListMusic, Plus } from '@lucide/vue'
   import { getAlbums, getSongs } from '@/api'
@@ -11,6 +11,7 @@
   import PageHeader from '@/components/PageHeader.vue'
   import PaginationBar from '@/components/PaginationBar.vue'
   import SearchToolbar from '@/components/SearchToolbar.vue'
+  import { defaultPageSize, normalizePage, normalizePageSize, pageSizeOptions } from '@/composables/pagination'
   import { useSignStore } from '@/stores/sign'
   import MusicAlbumCard from '@/views/music/components/MusicAlbumCard.vue'
   import MusicSongCard from '@/views/music/components/MusicSongCard.vue'
@@ -21,19 +22,35 @@
   const tab = ref<'album' | 'song'>('album')
   const keyword = ref('')
   const page = ref(1)
-  const pageSize = 10
+  const pageSize = ref(defaultPageSize)
   const total = ref(0)
   const albums = ref<AlbumListItem[]>([])
   const songs = ref<SongListItem[]>([])
   const loading = ref(false)
   const error = ref('')
+  const lastLoadedFullPath = ref('')
 
   const currentItemsLength = computed(() => (tab.value === 'album' ? albums.value.length : songs.value.length))
 
   function syncFromRoute() {
     tab.value = route.query.tab === 'song' ? 'song' : 'album'
     keyword.value = typeof route.query.q === 'string' ? route.query.q : ''
-    page.value = Number(route.query.page || 1) || 1
+    page.value = normalizePage(route.query.page)
+    pageSize.value = normalizePageSize(route.query.page_size)
+  }
+
+  function isCurrentListRoute() {
+    return route.path === '/music'
+  }
+
+  async function loadCurrentRoute() {
+    if (!isCurrentListRoute() || route.fullPath === lastLoadedFullPath.value) {
+      return
+    }
+
+    lastLoadedFullPath.value = route.fullPath
+    syncFromRoute()
+    await load()
   }
 
   async function load() {
@@ -42,12 +59,12 @@
 
     try {
       if (tab.value === 'album') {
-        const result = await getAlbums({ name: keyword.value, page: page.value, page_size: pageSize })
+        const result = await getAlbums({ name: keyword.value, page: page.value, page_size: pageSize.value })
         albums.value = result.items
         songs.value = []
         total.value = result.total
       } else {
-        const result = await getSongs({ name: keyword.value, page: page.value, page_size: pageSize })
+        const result = await getSongs({ name: keyword.value, page: page.value, page_size: pageSize.value })
         songs.value = result.items
         albums.value = []
         total.value = result.total
@@ -66,6 +83,7 @@
         tab: tab.value === 'song' ? 'song' : undefined,
         q: keyword.value || undefined,
         page: page.value > 1 ? String(page.value) : undefined,
+        page_size: pageSize.value !== defaultPageSize ? String(pageSize.value) : undefined,
       },
     })
   }
@@ -78,6 +96,7 @@
   async function reset() {
     keyword.value = ''
     page.value = 1
+    pageSize.value = defaultPageSize
     await pushQuery()
   }
 
@@ -92,17 +111,25 @@
     await pushQuery()
   }
 
+  async function changePageSize(nextPageSize: number) {
+    pageSize.value = nextPageSize
+    page.value = 1
+    await pushQuery()
+  }
+
   watch(
     () => route.fullPath,
     () => {
-      syncFromRoute()
-      void load()
+      void loadCurrentRoute()
     },
   )
 
   onMounted(() => {
-    syncFromRoute()
-    void load()
+    void loadCurrentRoute()
+  })
+
+  onActivated(() => {
+    void loadCurrentRoute()
   })
 </script>
 
@@ -157,6 +184,16 @@
       <MusicSongCard v-for="item in songs" :key="item.song_id" :item="item" />
     </div>
 
-    <PaginationBar v-if="!loading && total > pageSize" :page="page" :page-size="pageSize" :total="total" @change="changePage" />
+    <PaginationBar
+      v-if="!loading && total > 0"
+      :page="page"
+      :page-size="pageSize"
+      :total="total"
+      :page-size-options="pageSizeOptions"
+      show-page-size
+      show-quick-jump
+      @change="changePage"
+      @page-size-change="changePageSize"
+    />
   </div>
 </template>

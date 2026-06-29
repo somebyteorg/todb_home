@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, onMounted, ref, watch } from 'vue'
+  import { computed, onActivated, onMounted, ref, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { Plus, RefreshCw } from '@lucide/vue'
   import { useThrottleFn } from '@vueuse/core'
@@ -13,6 +13,7 @@
   import PaginationBar from '@/components/PaginationBar.vue'
   import SearchableSelect from '@/components/SearchableSelect.vue'
   import SearchToolbar from '@/components/SearchToolbar.vue'
+  import { defaultPageSize, normalizePage, normalizePageSize, pageSizeOptions } from '@/composables/pagination'
   import VideoCardGrid from '@/views/video/components/VideoCardGrid.vue'
   import VideoTmdbSyncModal from '@/views/video/components/VideoTmdbSyncModal.vue'
   import { videoStatuses, videoTypes } from '@/dict/video'
@@ -28,12 +29,13 @@
   const sortBy = ref('updated_at')
   const sortOrder = ref('desc')
   const page = ref(1)
-  const pageSize = 10
+  const pageSize = ref(defaultPageSize)
   const total = ref(0)
   const items = ref<VideoListItem[]>([])
   const loading = ref(false)
   const error = ref('')
   const syncingFromRoute = ref(false)
+  const lastLoadedFullPath = ref('')
   const syncModalOpen = ref(false)
   const videoTypeFilterOptions = [{ value: '', label: '全部类型' }, ...videoTypes.map((item) => ({ value: item.value, label: item.label }))]
   const videoStatusFilterOptions = [{ value: '', label: '全部状态' }, ...videoStatuses.map((item) => ({ value: item.value, label: item.label }))]
@@ -54,6 +56,7 @@
     sort: sortBy.value !== 'updated_at' ? sortBy.value : undefined,
     order: sortOrder.value !== 'desc' ? sortOrder.value : undefined,
     page: page.value > 1 ? String(page.value) : undefined,
+    page_size: pageSize.value !== defaultPageSize ? String(pageSize.value) : undefined,
   }))
 
   function syncFromRoute() {
@@ -62,7 +65,24 @@
     status.value = typeof route.query.status === 'string' ? route.query.status : ''
     sortBy.value = typeof route.query.sort === 'string' ? route.query.sort : 'updated_at'
     sortOrder.value = typeof route.query.order === 'string' ? route.query.order : 'desc'
-    page.value = Number(route.query.page || 1) || 1
+    page.value = normalizePage(route.query.page)
+    pageSize.value = normalizePageSize(route.query.page_size)
+  }
+
+  function isCurrentListRoute() {
+    return route.path === '/video'
+  }
+
+  async function loadCurrentRoute() {
+    if (!isCurrentListRoute() || route.fullPath === lastLoadedFullPath.value) {
+      return
+    }
+
+    lastLoadedFullPath.value = route.fullPath
+    syncingFromRoute.value = true
+    syncFromRoute()
+    syncingFromRoute.value = false
+    await load()
   }
 
   async function load() {
@@ -77,7 +97,7 @@
         sort_by: sortBy.value,
         sort_order: sortOrder.value,
         page: page.value,
-        page_size: pageSize,
+        page_size: pageSize.value,
       })
 
       items.value = result.items
@@ -105,11 +125,18 @@
     sortBy.value = 'updated_at'
     sortOrder.value = 'desc'
     page.value = 1
+    pageSize.value = defaultPageSize
     await router.push('/video')
   }
 
   async function changePage(nextPage: number) {
     page.value = nextPage
+    await router.push({ path: '/video', query: queryForRoute.value })
+  }
+
+  async function changePageSize(nextPageSize: number) {
+    pageSize.value = nextPageSize
+    page.value = 1
     await router.push({ path: '/video', query: queryForRoute.value })
   }
 
@@ -120,10 +147,7 @@
   watch(
     () => route.fullPath,
     () => {
-      syncingFromRoute.value = true
-      syncFromRoute()
-      syncingFromRoute.value = false
-      void load()
+      void loadCurrentRoute()
     },
   )
 
@@ -144,10 +168,11 @@
   })
 
   onMounted(() => {
-    syncingFromRoute.value = true
-    syncFromRoute()
-    syncingFromRoute.value = false
-    void load()
+    void loadCurrentRoute()
+  })
+
+  onActivated(() => {
+    void loadCurrentRoute()
   })
 </script>
 
@@ -181,7 +206,17 @@
 
     <VideoCardGrid v-else :items="items" />
 
-    <PaginationBar v-if="!loading && total > pageSize" :page="page" :page-size="pageSize" :total="total" @change="changePage" />
+    <PaginationBar
+      v-if="!loading && total > 0"
+      :page="page"
+      :page-size="pageSize"
+      :total="total"
+      :page-size-options="pageSizeOptions"
+      show-page-size
+      show-quick-jump
+      @change="changePage"
+      @page-size-change="changePageSize"
+    />
 
     <VideoTmdbSyncModal :open="syncModalOpen" @close="syncModalOpen = false" />
   </div>
