@@ -93,7 +93,7 @@
         <Calendar :size="15" />
         {{ item.date_air }}
       </span>
-      <span class="inline-flex items-center gap-1 text-sm text-slate-600">
+      <span v-if="item.runtime !== null" class="inline-flex items-center gap-1 text-sm text-slate-600">
         <Clock :size="15" />
         {{ formatRuntime(item.runtime) }}
       </span>
