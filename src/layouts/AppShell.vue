@@ -134,7 +134,7 @@
   <ConfirmProvider>
     <div class="min-h-screen text-slate-900 transition-colors dark:text-slate-100">
       <header
-        class="fixed inset-x-0 top-0 z-40 border-b border-white/70 bg-white/76 shadow-sm shadow-slate-950/5 backdrop-blur-xl transition-colors dark:border-slate-800/70 dark:bg-slate-950/72 dark:shadow-black/20"
+        class="fixed inset-x-0 top-0 z-40 border-b border-white/70 bg-white/76 shadow-sm shadow-slate-950/5 backdrop-blur-xl transition-colors dark:border-slate-700/70 dark:bg-slate-900/78 dark:shadow-black/10"
       >
         <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
           <RouterLink to="/" class="flex h-10 shrink-0 items-center rounded-lg px-1 text-xl font-black tracking-[0.18em] text-slate-950 transition-colors dark:text-white"> TODB </RouterLink>

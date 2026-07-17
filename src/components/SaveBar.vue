@@ -22,7 +22,7 @@
 
 <template>
   <div
-    class="sticky bottom-0 z-20 -mx-4 border-t border-slate-200 bg-white/88 px-4 py-3 shadow-[0_-10px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/78 dark:shadow-black/25 sm:mx-0 sm:rounded-xl sm:border"
+    class="sticky bottom-0 z-20 -mx-4 border-t border-slate-200 bg-white/88 px-4 py-3 shadow-[0_-10px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/82 dark:shadow-black/16 sm:mx-0 sm:rounded-xl sm:border"
   >
     <div class="flex items-center gap-3" :class="hideBack ? 'justify-end' : 'justify-between'">
       <AppButton v-if="!hideBack" :to="backTo" variant="ghost">

@@ -27,20 +27,20 @@
 
     html.dark {
         color-scheme: dark;
-        --app-bg: #070b14;
-        --app-surface: #101827;
-        --app-surface-muted: #0d1422;
-        --app-surface-soft: #172033;
-        --app-surface-hover: #1b2639;
-        --app-border: #263449;
-        --app-border-soft: #1b2738;
+        --app-bg: #111827;
+        --app-surface: #172033;
+        --app-surface-muted: #141d2c;
+        --app-surface-soft: #202b3f;
+        --app-surface-hover: #26344a;
+        --app-border: #35445b;
+        --app-border-soft: #28364a;
         --app-text: #eef5ff;
         --app-text-muted: #c5d1e4;
         --app-text-subtle: #8fa2bb;
         --app-accent: #38bdf8;
         --app-accent-soft: rgb(14 165 233 / 0.18);
-        --app-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.28), 0 12px 26px rgb(0 0 0 / 0.22);
-        --app-shadow-md: 0 18px 46px rgb(0 0 0 / 0.36), 0 2px 10px rgb(0 0 0 / 0.24);
+        --app-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.22), 0 12px 26px rgb(0 0 0 / 0.16);
+        --app-shadow-md: 0 18px 46px rgb(0 0 0 / 0.28), 0 2px 10px rgb(0 0 0 / 0.18);
     }
 
     body {
@@ -59,8 +59,8 @@
     }
 
     html.dark body {
-        background: linear-gradient(180deg, #0b1120 0%, #09111f 18rem, var(--app-bg) 34rem),
-        linear-gradient(90deg, rgb(14 165 233 / 0.08), transparent 46%, rgb(16 185 129 / 0.05));
+        background: linear-gradient(180deg, #172033 0%, #131c2c 18rem, var(--app-bg) 34rem),
+        linear-gradient(90deg, rgb(14 165 233 / 0.1), transparent 46%, rgb(16 185 129 / 0.07));
         color: var(--app-text);
     }
 

@@ -30,13 +30,13 @@
         class="absolute inset-0"
         :class="
           prominentBackdrop
-            ? 'bg-gradient-to-r from-white/95 via-white/65 to-white/15 dark:from-slate-950/95 dark:via-slate-950/70 dark:to-slate-950/20'
-            : 'bg-gradient-to-r from-white via-white/75 to-white/45 dark:from-slate-950 dark:via-slate-950/80 dark:to-slate-950/45'
+            ? 'bg-gradient-to-r from-white/95 via-white/65 to-white/15 dark:from-slate-900/88 dark:via-slate-900/56 dark:to-slate-900/18'
+            : 'bg-gradient-to-r from-white via-white/75 to-white/45 dark:from-slate-900/90 dark:via-slate-900/62 dark:to-slate-900/32'
         "
       />
       <div
         class="absolute inset-x-0 bottom-0"
-        :class="prominentBackdrop ? 'h-28 bg-gradient-to-t from-white/90 to-transparent dark:from-slate-950/90' : 'h-20 bg-gradient-to-t from-white/95 to-transparent dark:from-slate-950/95'"
+        :class="prominentBackdrop ? 'h-28 bg-gradient-to-t from-white/90 to-transparent dark:from-slate-900/82' : 'h-20 bg-gradient-to-t from-white/95 to-transparent dark:from-slate-900/88'"
       />
     </div>
     <div

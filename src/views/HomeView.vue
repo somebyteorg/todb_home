@@ -1,5 +1,5 @@
 <template>
-  <div class="home-page relative flex h-[calc(100vh-4rem)] flex-col overflow-hidden bg-white/38 dark:bg-slate-950/12">
+  <div class="home-page relative flex h-[calc(100vh-4rem)] flex-col overflow-hidden bg-white/38 dark:bg-white/5">
     <div class="home-bg" aria-hidden="true">
       <div class="home-grid" />
       <div class="home-plate home-plate-a" />
@@ -16,7 +16,7 @@
       </div>
     </section>
 
-    <footer class="relative z-10 border-t border-slate-200/80 bg-white/38 py-5 text-center text-sm text-slate-500 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/20 dark:text-slate-400">
+    <footer class="relative z-10 border-t border-slate-200/80 bg-white/38 py-5 text-center text-sm text-slate-500 backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-900/35 dark:text-slate-400">
       <a class="font-medium text-slate-600 transition hover:text-sky-700 dark:text-slate-300 dark:hover:text-sky-300" href="https://postman.com/somebyteorg/todb" target="_blank" rel="noreferrer"
         >api</a
       >
@@ -108,10 +108,10 @@
 
   :global(html.dark) .home-plate {
     border-color: rgb(56 189 248 / 0.16);
-    background: linear-gradient(135deg, rgb(15 23 42 / 0.58), rgb(2 6 23 / 0.16));
+    background: linear-gradient(135deg, rgb(30 41 59 / 0.46), rgb(15 23 42 / 0.12));
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.04),
-      0 24px 80px rgb(0 0 0 / 0.22);
+      0 24px 80px rgb(0 0 0 / 0.14);
   }
 
   :global(html.dark) .home-plate-b {
@@ -120,7 +120,6 @@
 
   :global(html.dark) .home-dots {
     background-image: radial-gradient(circle, rgb(226 232 240 / 0.14) 1px, transparent 1px);
-    opacity: 0.2;
   }
 
   @keyframes float-plate-a {
