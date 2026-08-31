@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { computed, onMounted, ref } from 'vue'
+  import { useTitle } from '@vueuse/core'
   import { ArrowLeft, Pencil } from '@lucide/vue'
   import { useRoute } from 'vue-router'
   import { getVideo } from '@/api'
@@ -18,6 +19,7 @@
   const item = ref<VideoDetail | null>(null)
   const loading = ref(false)
   const error = ref('')
+  const pageTitle = useTitle('todb')
   const canEditVideo = computed(() => canManageContainer(item.value?.is_can_edit, item.value?.is_lock, sign))
 
   async function load() {
@@ -26,6 +28,7 @@
 
     try {
       item.value = await getVideo(String(route.params.id))
+      pageTitle.value = `${item.value.video_title} | todb`
     } catch (err) {
       error.value = err instanceof Error ? err.message : '请求失败'
     } finally {

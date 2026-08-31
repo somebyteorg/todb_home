@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed, onMounted, ref } from 'vue'
+  import { useClipboard, useTitle } from '@vueuse/core'
   import { ArrowLeft, Images, Pencil } from '@lucide/vue'
-  import { useClipboard } from '@vueuse/core'
   import { useRoute } from 'vue-router'
   import { getPerson } from '@/api'
   import type { PersonDetail } from '@/api/types'
@@ -26,6 +26,7 @@
   const person = ref<PersonDetail | null>(null)
   const loading = ref(false)
   const error = ref('')
+  const pageTitle = useTitle('todb')
   const imageModalOpen = ref(false)
   const canEditPerson = computed(() => canManageContainer(person.value?.is_can_edit ?? undefined, person.value?.is_lock, sign))
   const aliasList = computed(() => person.value?.also_known_as?.filter(Boolean) || [])
@@ -56,6 +57,7 @@
     try {
       const id = String(route.params.id)
       person.value = await getPerson(id)
+      pageTitle.value = `${person.value.name} | todb`
     } catch (err) {
       error.value = err instanceof Error ? err.message : '资料加载失败'
     } finally {

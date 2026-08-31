@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { computed, onMounted, ref } from 'vue'
+  import { useTitle } from '@vueuse/core'
   import { ArrowLeft, Calendar, Pencil } from '@lucide/vue'
   import { useRoute } from 'vue-router'
   import { getAlbum } from '@/api'
@@ -23,6 +24,7 @@
   const album = ref<AlbumDetail | null>(null)
   const loading = ref(false)
   const error = ref('')
+  const pageTitle = useTitle('todb')
   const imageModalOpen = ref(false)
   const canEditAlbum = computed(() => canManageContainer(album.value?.is_can_edit ?? undefined, album.value?.is_lock, sign))
   const artistText = computed(() => musicPeopleNames(album.value?.person_artists))
@@ -34,6 +36,7 @@
     try {
       const id = String(route.params.id)
       album.value = await getAlbum(id)
+      pageTitle.value = `${album.value.name} | todb`
     } catch (err) {
       error.value = err instanceof Error ? err.message : '资料加载失败'
     } finally {

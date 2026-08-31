@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { computed, onMounted, ref } from 'vue'
+  import { computed, onMounted, ref, watch } from 'vue'
+  import { useTitle } from '@vueuse/core'
   import { RouterLink, RouterView, useRoute } from 'vue-router'
   import { BookOpen, Film, Home, LogIn, LogOut, Moon, Music, RotateCcwKey, ShieldCheck, Sun, UserCircle, Users } from '@lucide/vue'
   import { getUserInfo, rotateApiKey, updateAdultVisibility, upgradeUserRole } from '@/api'
@@ -12,6 +13,14 @@
   import { useThemeStore } from '@/stores/theme'
 
   const route = useRoute()
+  const pageTitle = useTitle('todb')
+  watch(
+    () => route.fullPath,
+    () => {
+      pageTitle.value = 'todb'
+    },
+    { immediate: true },
+  )
   const sign = useSignStore()
   const theme = useThemeStore()
   const updatingAdult = ref(false)
