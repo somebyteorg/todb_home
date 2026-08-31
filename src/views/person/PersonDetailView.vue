@@ -2,7 +2,7 @@
   import { computed, onMounted, ref } from 'vue'
   import { useClipboard, useTitle } from '@vueuse/core'
   import { ArrowLeft, Images, Pencil } from '@lucide/vue'
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { getPerson } from '@/api'
   import type { PersonDetail } from '@/api/types'
   import AppButton from '@/components/AppButton.vue'
@@ -22,6 +22,7 @@
   import PersonExternalPanel from '@/views/person/components/PersonExternalPanel.vue'
 
   const route = useRoute()
+  const router = useRouter()
   const sign = useSignStore()
   const person = ref<PersonDetail | null>(null)
   const loading = ref(false)
@@ -73,7 +74,7 @@
 <template>
   <div class="grid gap-5">
     <div class="flex items-center justify-between gap-3">
-      <AppButton to="/person" variant="ghost">
+      <AppButton variant="ghost" @click="router.back()">
         <ArrowLeft :size="16" />
         返回人员
       </AppButton>

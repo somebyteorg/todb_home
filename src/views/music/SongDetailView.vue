@@ -2,7 +2,7 @@
   import { computed, onMounted, ref } from 'vue'
   import { useTitle } from '@vueuse/core'
   import { ArrowLeft, Calendar, Clock, Disc3, Pencil } from '@lucide/vue'
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { getSong } from '@/api'
   import type { SongDetail } from '@/api/types'
   import AppButton from '@/components/AppButton.vue'
@@ -20,6 +20,7 @@
   import { musicDurationText, musicPeopleNames } from '@/views/music/musicFormat'
 
   const route = useRoute()
+  const router = useRouter()
   const sign = useSignStore()
   const song = ref<SongDetail | null>(null)
   const loading = ref(false)
@@ -51,7 +52,7 @@
 <template>
   <div class="grid gap-5">
     <div class="flex items-center justify-between gap-3">
-      <AppButton to="/music?tab=song" variant="ghost">
+      <AppButton variant="ghost" @click="router.back()">
         <ArrowLeft :size="16" />
         返回歌曲
       </AppButton>

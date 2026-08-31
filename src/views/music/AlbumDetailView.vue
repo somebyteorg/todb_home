@@ -2,7 +2,7 @@
   import { computed, onMounted, ref } from 'vue'
   import { useTitle } from '@vueuse/core'
   import { ArrowLeft, Calendar, Pencil } from '@lucide/vue'
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { getAlbum } from '@/api'
   import type { AlbumDetail } from '@/api/types'
   import AppButton from '@/components/AppButton.vue'
@@ -20,6 +20,7 @@
   import { musicPeopleNames } from '@/views/music/musicFormat'
 
   const route = useRoute()
+  const router = useRouter()
   const sign = useSignStore()
   const album = ref<AlbumDetail | null>(null)
   const loading = ref(false)
@@ -52,7 +53,7 @@
 <template>
   <div class="grid gap-5">
     <div class="flex items-center justify-between gap-3">
-      <AppButton to="/music" variant="ghost">
+      <AppButton variant="ghost" @click="router.back()">
         <ArrowLeft :size="16" />
         返回音乐
       </AppButton>

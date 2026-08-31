@@ -2,7 +2,7 @@
   import { computed, onMounted, ref } from 'vue'
   import { useTitle } from '@vueuse/core'
   import { ArrowLeft, Pencil } from '@lucide/vue'
-  import { useRoute } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { getVideo } from '@/api'
   import type { VideoDetail } from '@/api/types'
   import AppButton from '@/components/AppButton.vue'
@@ -15,6 +15,7 @@
   import VideoSeasonPanel from '@/views/video/components/VideoSeasonPanel.vue'
 
   const route = useRoute()
+  const router = useRouter()
   const sign = useSignStore()
   const item = ref<VideoDetail | null>(null)
   const loading = ref(false)
@@ -44,7 +45,7 @@
 <template>
   <div class="grid gap-5">
     <div class="flex items-center justify-between gap-3">
-      <AppButton to="/video" variant="ghost">
+      <AppButton variant="ghost" @click="router.back()">
         <ArrowLeft :size="16" />
         返回视频
       </AppButton>
